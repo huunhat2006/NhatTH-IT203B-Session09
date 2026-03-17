@@ -18,40 +18,40 @@ smart-traffic-simulator/
     │   ├── java/
     │   │   └── com/traffic/
     │   │       ├── entity/
-    │   │       │   ├── Vehicle.java              <-- Abstract class (TV 01)
-    │   │       │   ├── StandardVehicle.java      <-- Xe thường (TV 01)
-    │   │       │   ├── PriorityVehicle.java      <-- Xe cứu thương (TV 01)
+    │   │       │   ├── Vehicle.java              <-- Abstract class (TV 02)
+    │   │       │   ├── StandardVehicle.java      <-- Xe thường (TV 02)
+    │   │       │   ├── PriorityVehicle.java      <-- Xe cứu thương (TV 02)
     │   │       │   └── VehicleType.java          <-- Enum: MOTORBIKE, CAR, AMBULANCE
     │   │       ├── engine/
-    │   │       │   ├── SimulationEngine.java     <-- Quản lý Thread Pool (TV 06)
-    │   │       │   ├── IntersectionManager.java  <-- Quản lý Lock ngã tư (TV 03)
-    │   │       │   └── Lane.java                 <-- Quản lý hàng đợi xe (TV 03)
+    │   │       │   ├── SimulationEngine.java     <-- Quản lý Thread Pool (TV 07)
+    │   │       │   ├── IntersectionManager.java  <-- Quản lý Lock ngã tư (TV 04)
+    │   │       │   └── Lane.java                 <-- Quản lý hàng đợi xe (TV 04)
     │   │       ├── pattern/
     │   │       │   ├── state/
-    │   │       │   │   ├── TrafficLight.java     <-- Context (TV 02)
-    │   │       │   │   ├── TrafficLightState.java<-- Interface State (TV 02)
-    │   │       │   │   ├── RedState.java         <-- Cụ thể (TV 02)
-    │   │       │   │   ├── YellowState.java      <-- Cụ thể (TV 02)
-    │   │       │   │   └── GreenState.java       <-- Cụ thể (TV 02)
+    │   │       │   │   ├── TrafficLight.java     <-- Context (TV 03)
+    │   │       │   │   ├── TrafficLightState.java<-- Interface State (TV 03)
+    │   │       │   │   ├── RedState.java         <-- Cụ thể (TV 03)
+    │   │       │   │   ├── YellowState.java      <-- Cụ thể (TV 03)
+    │   │       │   │   └── GreenState.java       <-- Cụ thể (TV 03)
     │   │       │   ├── observer/
-    │   │       │   │   ├── Subject.java          <-- Interface cho đèn (TV 05)
-    │   │       │   │   └── Observer.java         <-- Interface cho xe (TV 05)
+    │   │       │   │   ├── Subject.java          <-- Interface cho đèn (TV 06)
+    │   │       │   │   └── Observer.java         <-- Interface cho xe (TV 06)
     │   │       │   └── factory/
-    │   │       │       └── VehicleFactory.java   <-- Tạo xe ngẫu nhiên (TV 04)
+    │   │       │       └── VehicleFactory.java   <-- Tạo xe ngẫu nhiên (TV 05)
     │   │       ├── exception/
-    │   │       │   ├── TrafficJamException.java  <-- Custom Exception (TV 08)
-    │   │       │   └── CollisionException.java   <-- Custom Exception (TV 08)
+    │   │       │   ├── TrafficJamException.java  <-- Custom Exception (TV 09)
+    │   │       │   └── CollisionException.java   <-- Custom Exception (TV 09)
     │   │       ├── util/
-    │   │       │   ├── LoggerUtils.java          <-- In log màu mè cho đẹp (TV 07)
-    │   │       │   ├── Constants.java            <-- Chứa thời gian đèn, vận tốc (TV 07)
-    │   │       │   └── ConfigLoader.java         <-- Đọc file cấu hình (TV 07)
+    │   │       │   ├── LoggerUtils.java          <-- In log màu mè cho đẹp (TV 08)
+    │   │       │   ├── Constants.java            <-- Chứa thời gian đèn, vận tốc (TV 08)
+    │   │       │   └── ConfigLoader.java         <-- Đọc file cấu hình (TV 08)
     │   │       └── Main.java                 <-- Menu & Khởi chạy
     │   └── resources/
     │       └── config.properties                 <-- File cấu hình thông số
     └── test/
         └── java/com/traffic/
-            ├── TrafficLightTest.java             <-- Test logic đèn (TV 09)
-            └── ConcurrencyTest.java              <-- Stress test đa luồng (TV 09)
+            ├── TrafficLightTest.java             <-- Test logic đèn (TV 10)
+            └── ConcurrencyTest.java              <-- Stress test đa luồng (TV 10)
 ```
 ## III. PHÂN CÔNG NHIỆM VỤ
 
