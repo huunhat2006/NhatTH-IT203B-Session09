@@ -77,7 +77,6 @@ smart-traffic-simulator/
 
 ## V. Sequence Diagram
 ```mermaid
-code
 sequenceDiagram
 autonumber
 participant E as SimulationEngine
