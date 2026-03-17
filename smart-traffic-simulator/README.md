@@ -67,3 +67,52 @@ smart-traffic-simulator/
 | 08  |   Bách        | Monitoring & Statistics       | Dùng Java 8 Stream API để thống kê lưu lượng. Ghi log trạng thái hệ thống theo thời gian thực.              | 
 | 09  |   Thành       | Exception & Safety            | Định nghĩa các Custom Exceptions. Viết cơ chế check va chạm (Collision) và kẹt xe (Traffic Jam).            | 
 | 10  |   Phong       | Quality Assurance (Tester)    | Viết Unit Test với JUnit 5. Thực hiện Stress Test (đẩy 100 xe cùng lúc) để kiểm tra Race Condition.         | 
+
+## IV. CÁCH HỆ THỐNG XỬ LÝ DEADLOCK
+
+- Ngã tư được bảo vệ bởi một điểm khóa duy nhất (`ReentrantLock`) trong IntersectionManager, nên không có vòng chờ nhiều lock (không tạo circular-wait).
+- Xe đi qua ngã tư theo cơ chế lock tuần tự, xe sau sẽ chờ xe trước nhả lock rồi mới vào giao lộ.
+- Đèn giao thông chạy daemon thread độc lập, hàng đợi làn đường (Lane) tách riêng khỏi lock ngã tư để tránh lock lồng nhau.
+- Khi dừng hệ thống, engine ngắt các thread sinh xe/điều phối và shutdown thread pool để tránh treo tiến trình.
+
+## V. Sequence Diagram
+```sequenceDiagram
+autonumber
+participant E as SimulationEngine
+participant TL as TrafficLight
+participant L as Lane
+participant F as VehicleFactory
+participant C as Car(StandardVehicle)
+participant A as Ambulance(PriorityVehicle)
+participant IM as IntersectionManager
+Note over E: Bắt đầu mô phỏng
+E->>TL: setState(GreenState/RedState theo chu kỳ)
+E->>F: createVehicle(manager) x2
+F-->>E: C, A
+E->>L: addVehicle(C)
+E->>L: addVehicle(A)
+Note over TL: Observer Pattern
+E->>TL: registerObserver(C)
+E->>TL: registerObserver(A)
+TL-->>C: update("RED")
+TL-->>A: update("RED")
+par Car thread
+  C->>C: run()
+  alt canMove == false
+    C->>C: chờ (sleep)\nđứng trước đèn đỏ
+  end
+and Ambulance thread
+  A->>A: run()
+  alt getPriority() > 5
+    Note right of A: Xe ưu tiên được phép vượt đèn
+    A->>IM: enterIntersection(A)
+    IM-->>A: qua ngã tư thành công
+  end
+end
+TL->>TL: changeState() -> GREEN
+TL-->>C: update("GREEN")
+TL-->>A: update("GREEN")
+C->>IM: enterIntersection(C)
+IM-->>C: qua ngã tư thành công
+Note over IM: Critical Section (ReentrantLock)\nchỉ 1 xe trong giao lộ tại 1 thời điểm
+```
