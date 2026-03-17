@@ -76,7 +76,9 @@ smart-traffic-simulator/
 - Khi dừng hệ thống, engine ngắt các thread sinh xe/điều phối và shutdown thread pool để tránh treo tiến trình.
 
 ## V. Sequence Diagram
-```sequenceDiagram
+```mermaid
+code
+sequenceDiagram
 autonumber
 participant E as SimulationEngine
 participant TL as TrafficLight
